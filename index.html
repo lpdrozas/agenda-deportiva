@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda deportiva en la tele</title>
+<meta name="claude:search" content="Agenda de partidos de fútbol y carreras de F1, MotoGP y torneos de tenis con horario español y la plataforma donde verlos. Permite filtrar por competición.">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#10231f;--mute:#566a65;--line:#d5dfdc;--acc:#08684f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1715;--card:#14231f;--ink:#eaf3f0;--mute:#9db3ad;--line:#284039;--acc:#55d6ae;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1715;--card:#14231f;--ink:#eaf3f0;--mute:#9db3ad;--line:#284039;--acc:#55d6ae;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}h1{margin:8px 0;font-size:1.6rem}p{color:var(--mute);font-size:.85rem}
+#f{position:sticky;top:env(safe-area-inset-top,0px);z-index:1;background:var(--bg);padding:6px 0}nav{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:none;min-height:44px;touch-action:manipulation}html{-webkit-text-size-adjust:100%}button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:7px 12px;font:inherit;font-size:.85rem}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+h2{font-size:1rem;margin:22px 0 4px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:4px}
+.e{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.e b{font-variant-numeric:tabular-nums}#p{margin-top:8px}.tag{display:inline-block;margin:4px 4px 0 0;padding:1px 8px;border-radius:4px;font-size:.75rem;font-weight:700;color:#fff}.e small{display:block;color:var(--mute)}
+</style></head><body><main>
+<h1>Agenda deportiva</h1>
+<p>Hora peninsular española. Datos recopilados el 26 de diciembre de 2026; se actualizan los lunes y viernes, y los horarios o canales pueden cambiar.</p>
+<div id="f"><nav id="n" aria-label="Deporte"></nav><nav id="p" aria-label="Plataforma"></nav></div><div id="l"></div>
+<p>F1: faltan las rondas 6 a 15, 17, 18 y 20. Orange TV también ofrece buena parte del fútbol según el paquete. Tenis: Grand Slams y torneos ATP y WTA 500 y 1000 por fecha de inicio, sin horarios de partidos.</p>
+</main>
+<script>
+const E=[];
+function add(comp,date,tv,list){list.split(';').forEach(s=>{const i=s.indexOf(' ');E.push({comp,date,t:s.slice(0,i),n:s.slice(i+1),tv})})}
+const P='Premier League',L='La Liga',C='Copa del Rey',D='DAZN',MD='Movistar Plus+ y DAZN';
+add(P,'2026-12-26',D,'13:30 Aston Villa – Leeds;16:00 Tottenham – Bournemouth;16:00 Everton – Sunderland;16:00 Fulham – Brighton;16:00 Ipswich – Brentford;18:30 Hull – Liverpool');
+add(P,'2026-12-26',MD,'21:00 Newcastle – Manchester City');
+add(P,'2026-12-27',D,'15:00 Coventry – Chelsea;17:30 Manchester United – Nottingham Forest;20:00 Crystal Palace – Arsenal');
+add(P,'2026-12-29',D,'20:30 Tottenham – Brighton;20:30 Hull – Leeds;21:15 Everton – Manchester City');
+add(P,'2026-12-30',D,'20:30 Newcastle – Nottingham Forest;20:30 Manchester United – Sunderland;20:30 Crystal Palace – Bournemouth;20:30 Coventry – Brentford;21:15 Aston Villa – Liverpool;21:15 Ipswich – Chelsea');
+add(P,'2026-12-30',MD,'20:30 Fulham – Arsenal');
+add(P,'2027-01-01',D,'21:00 Leeds – Everton');
+add(P,'2027-01-02',MD,'13:30 Brighton – Manchester United');
+add(P,'2027-01-02',D,'16:00 Arsenal – Ipswich;16:00 Sunderland – Hull;16:00 Liverpool – Coventry;16:00 Nottingham Forest – Fulham;16:00 Brentford – Crystal Palace;18:30 Bournemouth – Aston Villa');
+add(P,'2027-01-03',D,'15:00 Chelsea – Newcastle;17:30 Manchester City – Tottenham');
+add(L,'2027-01-02',D,'14:00 Rayo Vallecano – Atlético;16:15 Levante – Valencia;21:00 Espanyol – Barcelona');
+add(L,'2027-01-02','Movistar LaLiga','18:30 Real Sociedad – Osasuna');
+add(L,'2027-01-03','Movistar LaLiga','14:00 Villarreal – Sevilla;16:15 Real Madrid – Getafe;21:00 Celta – Deportivo');
+add(L,'2027-01-03',D,'18:30 Málaga – Elche');
+add(L,'2027-01-03','Movistar LaLiga y DAZN en abierto','18:30 Racing – Athletic');
+add(L,'2027-01-04','Canal por confirmar','21:00 Betis – Alavés');
+const M='Movistar Plus+ (RTVE solo algunos, por confirmar)';
+add(C,'2027-01-05',M,'21:00 Rayo Majadahonda – Atlético');
+add(C,'2027-01-06',M,'16:30 Antequera – Real Sociedad;18:45 Athletic – Deportivo;21:00 CE Europa – Real Madrid');
+add(C,'2027-01-07',M,'19:00 Castellón – Betis;20:00 Tenerife – Sevilla;21:00 Valencia – Alavés;21:00 Sporting – Barcelona');
+['2027-01-19','2027-01-20','2027-01-27'].forEach(d=>add('Champions',d,'Movistar Plus+','— Fase liga (partidos y horas por añadir)'));
+'03-14 Baréin,03-21 Arabia Saudí,04-04 Australia,04-11 Japón,04-18 China,09-12 España (Madrid),09-26 Azerbaiyán,10-03 Turquía,10-24 Estados Unidos,10-31 México,11-07 São Paulo,11-20 Las Vegas,12-05 Catar,12-12 Abu Dabi'.split(',').forEach(s=>add('F1','2027-'+s.slice(0,5),D,'— GP de '+s.slice(6)));
+'03-07 Tailandia,03-14 Catar,04-04 Brasil,04-11 Argentina,04-25 Estados Unidos,05-09 España (Jerez),05-16 Francia,05-30 Italia,06-13 Cataluña,06-27 Países Bajos,07-11 Alemania,07-18 Chequia,08-15 Gran Bretaña,08-29 Austria,09-12 San Marino,09-19 Aragón,10-03 Portugal,10-17 Japón,10-24 Malasia,10-31 Indonesia,11-14 Australia,11-28 Valencia'.split(',').forEach(s=>add('MotoGP','2027-'+s.slice(0,5),D,'— GP de '+s.slice(6)));
+const M1='Movistar Plus+',HB='Eurosport (HBO Max)';
+[['01-01','01-10','United Cup','Canal por confirmar'],['01-17','01-31','Open de Australia',HB],['05-23','06-06','Roland Garros',HB],['06-28','07-11','Wimbledon',M1],['08-29','09-12','US Open','Movistar Plus+ (por confirmar)']].forEach(([a,b,name,tv])=>E.push({comp:'Tenis',date:'2027-'+a,end:'2027-'+b,t:'\u2014',n:`${name} (hasta el ${+b.slice(3)}/${+b.slice(0,2)})`,tv}));
+function tennis(cat,tv,list){list.split(',').forEach(s=>{const date='2027-'+s.slice(0,5),x=new Date(date+'T12:00Z');x.setUTCDate(x.getUTCDate()+(cat.includes('1000')?11:6));E.push({comp:'Tenis',date,end:x.toISOString().slice(0,10),t:'\u2014',n:`${s.slice(6)} (${cat}, empieza)`,tv})})}
+const W='Canal por confirmar';
+tennis('ATP 1000',M1,'03-03 Indian Wells,03-17 Miami,04-04 Montecarlo,04-21 Madrid,05-05 Roma,08-01 Toronto,08-12 Cincinnati,10-06 Shanghái,11-01 París');
+tennis('ATP 500',M1,'02-08 Dallas,02-08 Róterdam,02-15 Doha,02-15 Río de Janeiro,02-22 Acapulco,02-22 Dubái,04-12 Barcelona,04-12 Múnich,05-16 Hamburgo,06-14 Halle,06-14 Queen\'s,07-26 Washington,09-29 Tokio,09-29 Pekín,10-25 Basilea,10-25 Viena');
+tennis('WTA 1000',W,'02-07 Doha,02-14 Dubái,03-03 Indian Wells,03-16 Miami,04-20 Madrid,05-04 Roma,08-01 Montreal,08-12 Cincinnati,09-29 Pekín,10-11 Wuhan');
+tennis('WTA 500',W,'01-03 Brisbane,01-11 Adelaida,01-31 Abu Dabi,02-22 Mérida,03-29 Charleston,04-05 Linz,04-12 Stuttgart,05-16 Estrasburgo,06-07 Queen\'s,06-14 Berlín,06-20 Bad Homburg,07-26 Washington,08-22 Monterrey,09-12 Guadalajara,09-20 Singapur,10-18 Ningbo,10-25 Tokio');
+E.sort((a,b)=>(a.date+a.t).localeCompare(b.date+b.t));
+let f='Todo',v='Todas';
+const TV=[['DAZN','#3d3d3d'],['Movistar','#0067a8'],['RTVE','#b34700'],['HBO Max','#5a2ca0']];
+const has=(e,k)=>e.tv.includes(k);
+const now=new Date(),today=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function draw(){
+const sx=n.scrollLeft,px=p.scrollLeft;
+n.innerHTML=['Todo',L,'Champions',P,C,'F1','MotoGP','Tenis'].map(c=>`<button aria-pressed="${c===f}">${c}</button>`).join('');
+p.innerHTML=['Todas',...TV.map(x=>x[0])].map(c=>`<button aria-pressed="${c===v}">${c}</button>`).join('');
+let last='',h='';
+E.filter(e=>(e.end||e.date)>=today&&(f==='Todo'||e.comp===f)&&(v==='Todas'||has(e,v))).forEach(e=>{
+if(e.date!==last){last=e.date;const d=new Date(e.date+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});h+=`<h2>${d[0].toUpperCase()+d.slice(1)}</h2>`}
+h+=`<div class="e"><b>${e.t}</b><div>${e.n}<small>${e.comp}, ${e.tv}</small>${TV.filter(x=>has(e,x[0])).map(x=>`<span class="tag" style="background:${x[1]}">${x[0]}</span>`).join('')}</div></div>`});
+l.innerHTML=h||'<p>No hay eventos cargados.</p>';n.scrollLeft=sx;p.scrollLeft=px}
+const n=document.getElementById('n'),l=document.getElementById('l');
+const p=document.getElementById('p');
+p.onclick=e=>{if(e.target.tagName==='BUTTON'){v=e.target.textContent;draw()}};
+n.onclick=e=>{if(e.target.tagName==='BUTTON'){f=e.target.textContent;draw()}};
+draw();
+</script></body></html>
