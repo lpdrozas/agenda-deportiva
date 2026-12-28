@@ -20,7 +20,7 @@ h2{font-size:1rem;margin:22px 0 4px;color:var(--acc);border-bottom:2px solid var
 <h1>Agenda deportiva</h1>
 <p>Hora peninsular española. Datos recopilados el 26 de diciembre de 2026; se actualizan los lunes y viernes, y los horarios o canales pueden cambiar.</p>
 <div id="f"><nav id="n" aria-label="Deporte"></nav><nav id="p" aria-label="Plataforma"></nav></div><div id="l"></div>
-<p>F1: faltan las rondas 6 a 15, 17, 18 y 20. Orange TV también ofrece buena parte del fútbol según el paquete. Tenis: Grand Slams y torneos ATP y WTA 500 y 1000 por fecha de inicio, sin horarios de partidos.</p>
+<p>F1: faltan las rondas 6 a 15, 17, 18 y 20. Orange TV también ofrece buena parte del fútbol según el paquete. Tenis: Grand Slams y torneos ATP y WTA 500 y 1000 por fecha de inicio, sin horarios de partidos. NBA: solo una selección de partidos destacados.</p>
 </main>
 <script>
 const E=[];
@@ -57,14 +57,23 @@ tennis('ATP 1000',M1,'03-03 Indian Wells,03-17 Miami,04-04 Montecarlo,04-21 Madr
 tennis('ATP 500',M1,'02-08 Dallas,02-08 Róterdam,02-15 Doha,02-15 Río de Janeiro,02-22 Acapulco,02-22 Dubái,04-12 Barcelona,04-12 Múnich,05-16 Hamburgo,06-14 Halle,06-14 Queen\'s,07-26 Washington,09-29 Tokio,09-29 Pekín,10-25 Basilea,10-25 Viena');
 tennis('WTA 1000',W,'02-07 Doha,02-14 Dubái,03-03 Indian Wells,03-16 Miami,04-20 Madrid,05-04 Roma,08-01 Montreal,08-12 Cincinnati,09-29 Pekín,10-11 Wuhan');
 tennis('WTA 500',W,'01-03 Brisbane,01-11 Adelaida,01-31 Abu Dabi,02-22 Mérida,03-29 Charleston,04-05 Linz,04-12 Stuttgart,05-16 Estrasburgo,06-07 Queen\'s,06-14 Berlín,06-20 Bad Homburg,07-26 Washington,08-22 Monterrey,09-12 Guadalajara,09-20 Singapur,10-18 Ningbo,10-25 Tokio');
+const PV='Prime Video',NC='Canal en España por confirmar';
+add('NBA','2027-01-05',NC,'01:00 Chicago Bulls en Indiana Pacers');
+add('NBA','2027-01-06',NC,'02:00 Minnesota Timberwolves en Houston Rockets;04:00 Phoenix Suns en Denver Nuggets');
+add('NBA','2027-01-08',NC,'01:30 Minnesota Timberwolves en Toronto Raptors;04:00 Boston Celtics en Los Angeles Lakers');
+add('NBA','2027-01-10',PV,'21:00 San Antonio Spurs – Atlanta Hawks');
+add('NBA','2027-01-12',NC,'01:00 Denver Nuggets en New York Knicks;04:00 Los Angeles Lakers en LA Clippers');
+add('NBA','2027-01-14',PV,'— Partido de París (hora por confirmar)');
+add('NBA','2027-01-17',PV,'16:30 San Antonio Spurs – New Orleans Pelicans (Mánchester)');
+add('NBA','2027-01-22',PV,'01:30 Philadelphia 76ers – Boston Celtics;04:00 Los Angeles Lakers – Golden State Warriors');
 E.sort((a,b)=>(a.date+a.t).localeCompare(b.date+b.t));
 let f='Todo',v='Todas';
-const TV=[['DAZN','#3d3d3d'],['Movistar','#0067a8'],['RTVE','#b34700'],['HBO Max','#5a2ca0']];
+const TV=[['DAZN','#3d3d3d'],['Movistar','#0067a8'],['RTVE','#b34700'],['HBO Max','#5a2ca0'],['Prime Video','#00708a']];
 const has=(e,k)=>e.tv.includes(k);
 const now=new Date(),today=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 function draw(){
 const sx=n.scrollLeft,px=p.scrollLeft;
-n.innerHTML=['Todo',L,'Champions',P,C,'F1','MotoGP','Tenis'].map(c=>`<button aria-pressed="${c===f}">${c}</button>`).join('');
+n.innerHTML=['Todo',L,'Champions',P,C,'F1','MotoGP','Tenis','NBA'].map(c=>`<button aria-pressed="${c===f}">${c}</button>`).join('');
 p.innerHTML=['Todas',...TV.map(x=>x[0])].map(c=>`<button aria-pressed="${c===v}">${c}</button>`).join('');
 let last='',h='';
 E.filter(e=>(e.end||e.date)>=today&&(f==='Todo'||e.comp===f)&&(v==='Todas'||has(e,v))).forEach(e=>{
