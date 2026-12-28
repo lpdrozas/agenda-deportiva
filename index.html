@@ -10,15 +10,14 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1715;--card:#14231f;--ink:#eaf3f0;--mute:#9db3ad;--line:#284039;--acc:#55d6ae;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0c1715;--card:#14231f;--ink:#eaf3f0;--mute:#9db3ad;--line:#284039;--acc:#55d6ae;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
-main{max-width:640px;margin:auto;padding:16px}h1{margin:8px 0;font-size:1.6rem}p{color:var(--mute);font-size:.85rem}
+main{max-width:640px;margin:auto;padding:16px}h1{margin:8px 0;font-size:1.6rem}header{display:flex;justify-content:space-between;align-items:center;gap:10px}#u{color:var(--mute);font-size:.75rem;white-space:nowrap}p{color:var(--mute);font-size:.85rem}
 #f{position:sticky;top:env(safe-area-inset-top,0px);z-index:1;background:var(--bg);padding:8px 0;display:flex;gap:8px}#f select{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:0 12px}html{-webkit-text-size-adjust:100%}button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:7px 12px;font:inherit;font-size:.85rem}
 button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 h2{font-size:1rem;margin:22px 0 4px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:4px}
 .e{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .e b{font-variant-numeric:tabular-nums}.tag{display:inline-block;margin:4px 4px 0 0;padding:1px 8px;border-radius:4px;font-size:.75rem;font-weight:700;color:#fff}.e small{display:block;color:var(--mute)}
 </style></head><body><main>
-<h1>Agenda deportiva</h1>
-<p>Hora peninsular española. Datos recopilados el 26 de diciembre de 2026; se actualizan los lunes y viernes, y los horarios o canales pueden cambiar.</p>
+<header><h1>Agenda deportiva</h1><time id="u" datetime="2026-12-29">Actualizado 29/12/2026</time></header>
 <div id="f"><select id="n" aria-label="Deporte"></select><select id="p" aria-label="Plataforma"></select></div><div id="l"></div>
 <p>F1: faltan las rondas 6 a 15, 17, 18 y 20. Orange TV también ofrece buena parte del fútbol según el paquete. Tenis: Grand Slams y torneos ATP y WTA 500 y 1000 por fecha de inicio, sin horarios de partidos. NBA: solo una selección de partidos destacados.</p>
 </main>
