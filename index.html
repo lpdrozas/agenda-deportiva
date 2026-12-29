@@ -17,9 +17,9 @@ h2{font-size:1rem;margin:22px 0 4px;color:var(--acc);border-bottom:2px solid var
 .e{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .e b{font-variant-numeric:tabular-nums}.tag{display:inline-block;margin:4px 4px 0 0;padding:1px 8px;border-radius:4px;font-size:.75rem;font-weight:700;color:#fff}.e small{display:block;color:var(--mute)}
 </style></head><body><main>
-<header><h1>Agenda deportiva</h1><time id="u" datetime="2026-12-29T00:20">Actualizado 29/12 a las 00:20</time></header>
+<header><h1>Agenda deportiva</h1><time id="u" datetime="2026-12-29T08:43">Actualizado 29/12 a las 08:43</time></header>
 <div id="f"><select id="n" aria-label="Deporte"></select><select id="p" aria-label="Plataforma"></select></div><div id="l"></div>
-<p>F1: faltan las rondas 6 a 15, 17, 18 y 20. Orange TV también ofrece buena parte del fútbol según el paquete. Tenis: Grand Slams y torneos ATP y WTA 500 y 1000 por fecha de inicio, sin horarios de partidos. NBA: solo una selección de partidos destacados.</p>
+<p>F1: faltan las rondas 6 a 15, 17, 18 y 20. Orange TV también ofrece buena parte del fútbol según el paquete. Tenis: Grand Slams y torneos ATP y WTA 500 y 1000 por fecha de inicio, sin horarios de partidos. NBA: solo una selección de partidos destacados. Béisbol: las fechas de la MLB 2027 dependen de que se resuelva el cierre patronal.</p>
 </main>
 <script>
 const E=[];
@@ -65,13 +65,18 @@ add('NBA','2027-01-12',NC,'01:00 Denver Nuggets en New York Knicks;04:00 Los Ang
 add('NBA','2027-01-14',PV,'— Partido de París (hora por confirmar)');
 add('NBA','2027-01-17',PV,'16:30 San Antonio Spurs – New Orleans Pelicans (Mánchester)');
 add('NBA','2027-01-22',PV,'01:30 Philadelphia 76ers – Boston Celtics;04:00 Los Angeles Lakers – Golden State Warriors');
+const B='Béisbol',BTV='MLB.TV (TV en España por confirmar)';
+add(B,'2027-03-25','Netflix (emisión en España por confirmar)','01:10 MLB, partido inaugural: Boston Red Sox en Seattle Mariners');
+add(B,'2027-03-25',BTV,'— MLB: Opening Day, 14 partidos (horas por añadir)');
+add(B,'2027-07-14',BTV,'— MLB: All-Star Game en Chicago (madrugada, hora por confirmar)');
+add(B,'2027-09-26',BTV,'— MLB: última jornada de la temporada regular');
 E.sort((a,b)=>(a.date+a.t).localeCompare(b.date+b.t));
 let f='Todo',v='Todas';
-const TV=[['DAZN','#3d3d3d'],['Movistar','#0067a8'],['RTVE','#b34700'],['HBO Max','#5a2ca0'],['Prime Video','#00708a']];
+const TV=[['DAZN','#3d3d3d'],['Movistar','#0067a8'],['RTVE','#b34700'],['HBO Max','#5a2ca0'],['Prime Video','#00708a'],['MLB.TV','#9b1c31']];
 const has=(e,k)=>e.tv.includes(k);
 const now=new Date(),today=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 function draw(){
-n.innerHTML=['Todo',L,'Champions',P,C,'F1','MotoGP','Tenis','NBA'].map(c=>`<option value="${c}"${c===f?' selected':''}>${c==='Todo'?'Deportes':c}</option>`).join('');
+n.innerHTML=['Todo',L,'Champions',P,C,'F1','MotoGP','Tenis','NBA','Béisbol'].map(c=>`<option value="${c}"${c===f?' selected':''}>${c==='Todo'?'Deportes':c}</option>`).join('');
 p.innerHTML=['Todas',...TV.map(x=>x[0])].map(c=>`<option value="${c}"${c===v?' selected':''}>${c==='Todas'?'Todas las TV':c}</option>`).join('');
 let last='',h='';
 E.filter(e=>(e.end||e.date)>=today&&(f==='Todo'||e.comp===f)&&(v==='Todas'||has(e,v))).forEach(e=>{
