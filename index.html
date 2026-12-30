@@ -11,14 +11,28 @@
 :root[data-theme=dark]{--bg:#0c1715;--card:#14231f;--ink:#eaf3f0;--mute:#9db3ad;--line:#284039;--acc:#55d6ae;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
 main{max-width:640px;margin:auto;padding:16px}h1{margin:8px 0;font-size:1.35rem;white-space:nowrap}header{display:flex;justify-content:space-between;align-items:center;gap:10px}#u{color:var(--mute);font-size:.7rem;text-align:right}p{color:var(--mute);font-size:.85rem}
-#f{position:sticky;top:env(safe-area-inset-top,0px);z-index:1;background:var(--bg);padding:6px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px}#f select:disabled{opacity:.45}#f select{width:100%;min-width:0;min-height:38px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:0 12px}html{-webkit-text-size-adjust:100%}button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:7px 12px;font:inherit;font-size:.85rem}
-button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+#f{position:sticky;top:env(safe-area-inset-top,0px);z-index:1;background:var(--bg);margin:0 -16px;padding:8px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+html{-webkit-text-size-adjust:100%}button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#o{flex:none;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--acc);color:var(--bg);font-size:.9rem;font-weight:600}
+#a{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none;color:var(--mute);font-size:.85rem;white-space:nowrap}
+#a button{flex:none;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-size:.85rem}#a button span{color:var(--mute);margin-left:6px}
+dialog{width:100%;max-width:640px;margin:auto auto 0;border:0;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog h3{margin:0 0 8px;font-size:1.05rem;outline:0}
+dialog label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:1px solid var(--line)}
+dialog label::after{content:"\203A";color:var(--mute);font-size:1.2rem;margin-left:-6px}
+dialog select{flex:1;min-width:0;appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--acc);font:inherit;font-size:16px;text-align:right;text-align-last:right;padding:12px 0}
+dialog select:disabled{color:var(--mute);opacity:.6}
+.acts{display:flex;gap:10px;margin-top:16px}.acts button{min-height:46px;border-radius:12px;font-weight:600;padding:0 18px}
+#r{border:1px solid var(--line);background:transparent;color:var(--ink)}#k{flex:1;border:0;background:var(--acc);color:var(--bg)}
 h2{font-size:1rem;margin:22px 0 4px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:4px}
 .e{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .e b{font-variant-numeric:tabular-nums}.tag{display:inline-block;margin:4px 4px 0 0;padding:1px 8px;border-radius:4px;font-size:.75rem;font-weight:700;color:#fff}.e small{display:block;color:var(--mute)}
 </style></head><body><main>
 <header><h1>Agenda deportiva</h1><time id="u" datetime="2026-12-29T08:43">Actualizado 29/12 a las 08:43</time></header>
-<div id="f"><select id="n" aria-label="Deporte"></select><select id="c" aria-label="Competición"></select><select id="q" aria-label="Equipo"></select><select id="p" aria-label="Plataforma"></select></div><div id="l"></div>
+<div id="f"><button id="o" type="button" aria-haspopup="dialog">Filtrar</button><div id="a"></div></div>
+<dialog id="d" aria-label="Filtros"><h3 tabindex="-1" autofocus>Filtros</h3><label>Deporte<select id="n"></select></label><label>Competición<select id="c"></select></label><label>Equipo<select id="q"></select></label><label>TV<select id="p"></select></label><div class="acts"><button id="r" type="button">Borrar</button><button id="k" type="button">Ver</button></div></dialog>
+<div id="l"></div>
 <p>F1: faltan las rondas 6 a 15, 17, 18 y 20. Orange TV también ofrece buena parte del fútbol según el paquete. Tenis: Grand Slams y torneos ATP y WTA 500 y 1000 por fecha de inicio, sin horarios de partidos. NBA: solo una selección de partidos destacados. Béisbol: las fechas de la MLB 2027 dependen de que se resuelva el cierre patronal.</p>
 </main>
 <script>
@@ -84,20 +98,30 @@ const uniq=a=>[...new Set(a)];
 function draw(){
 const next=E.filter(e=>(e.end||e.date)>=today);
 const S=next.filter(e=>f==='Todo'||sport(e)===f),K=S.filter(e=>k==='Todas'||comp(e)===k);
-fill(n,'Todo','Deportes',['Fútbol','F1','MotoGP','Tenis','NBA','Béisbol'],f);
-fill(c,'Todas','Competiciones',uniq(S.map(comp)).sort(),k);
-fill(q,'Todos','Equipos',uniq(K.flatMap(teams)).sort((a,b)=>a.localeCompare(b,'es')),m);
-fill(p,'Todas','Todas las TV',TV.map(x=>x[0]),v);
+fill(n,'Todo','Todos',['Fútbol','F1','MotoGP','Tenis','NBA','Béisbol'],f);
+fill(c,'Todas','Todas',uniq(S.map(comp)).sort(),k);
+fill(q,'Todos',f==='Todo'||f==='Fútbol'||f==='NBA'||f==='Béisbol'?'Todos':'No disponible',uniq(K.flatMap(teams)).sort((a,b)=>a.localeCompare(b,'es')),m);
+fill(p,'Todas','Todas',TV.map(x=>x[0]),v);
+const R=K.filter(e=>(m==='Todos'||teams(e).includes(m))&&(v==='Todas'||has(e,v)));
+const on=[[f,'Todo','n'],[k,'Todas','c'],[m,'Todos','q'],[v,'Todas','p']].filter(x=>x[0]!==x[1]&&!(x[2]==='n'&&k!=='Todas'));
+chips.innerHTML=on.map(x=>`<button type="button" data-k="${x[2]}" aria-label="Quitar filtro ${x[0]}">${x[0]}<span>✕</span></button>`).join('')||'Todos los eventos';
+o.textContent=on.length?`Filtrar · ${on.length}`:'Filtrar';
+done.textContent=R.length===1?'Ver 1 evento':`Ver ${R.length} eventos`;
 let last='',h='';
-K.filter(e=>(m==='Todos'||teams(e).includes(m))&&(v==='Todas'||has(e,v))).forEach(e=>{
+R.forEach(e=>{
 if(e.date!==last){last=e.date;const d=new Date(e.date+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});h+=`<h2>${d[0].toUpperCase()+d.slice(1)}</h2>`}
 h+=`<div class="e"><b>${e.t}</b><div>${e.n}<small>${e.comp}, ${e.tv}</small>${TV.filter(x=>has(e,x[0])).map(x=>`<span class="tag" style="background:${x[1]}">${x[0]}</span>`).join('')}</div></div>`});
 l.innerHTML=h||'<p>No hay eventos con estos filtros.</p>'}
-const n=document.getElementById('n'),l=document.getElementById('l');
-const p=document.getElementById('p'),c=document.getElementById('c'),q=document.getElementById('q');
-p.onchange=()=>{v=p.value;draw();scrollTo(0,0)};
-n.onchange=()=>{f=n.value;k='Todas';m='Todos';draw();scrollTo(0,0)};
-c.onchange=()=>{k=c.value;m='Todos';draw();scrollTo(0,0)};
-q.onchange=()=>{m=q.value;draw();scrollTo(0,0)};
+const $=id=>document.getElementById(id);
+const n=$('n'),c=$('c'),q=$('q'),p=$('p'),l=$('l'),o=$('o'),d=$('d'),chips=$('a'),done=$('k');
+function set(key,val){
+if(key==='n'){f=val;k='Todas';m='Todos'}else if(key==='c'){k=val;m='Todos'}else if(key==='q')m=val;else v=val;
+draw();scrollTo(0,0)}
+[n,c,q,p].forEach(el=>el.onchange=()=>set(el.id,el.value));
+chips.onclick=e=>{const b=e.target.closest('button');if(b)set(b.dataset.k,{n:'Todo',c:'Todas',q:'Todos',p:'Todas'}[b.dataset.k])};
+o.onclick=()=>d.showModal();
+done.onclick=()=>d.close();
+d.onclick=e=>{if(e.target===d&&e.offsetY<0)d.close()};
+$('r').onclick=()=>{f='Todo';k='Todas';m='Todos';v='Todas';draw();scrollTo(0,0)};
 draw();
 </script></body></html>
