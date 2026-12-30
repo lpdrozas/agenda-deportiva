@@ -78,7 +78,7 @@ const now=new Date(),today=new Date(now-now.getTimezoneOffset()*6e4).toISOString
 const FUT=[L,'Champions',P,C];
 const sport=e=>FUT.includes(e.comp)?'Fútbol':e.comp;
 const comp=e=>{if(e.comp==='Tenis'){const x=e.n.match(/(ATP|WTA) \d+/);return x?x[0]:e.n.startsWith('United')?'United Cup':'Grand Slam'}return e.comp==='Béisbol'?'MLB':e.comp};
-function teams(e){if(e.n.startsWith('—'))return[];const x=e.n.replace(/^.*: /,'').replace(/ \(.*\)$/,'').split(e.comp==='NBA'||e.comp==='Béisbol'?' en ':' – ');return x.length===2?x:[]}
+function teams(e){if(e.n.startsWith('—'))return[];const x=e.n.replace(/^.*: /,'').replace(/ \(.*\)$/,'').split(/ – | en /);return x.length===2?x:[]}
 function fill(el,all,label,list,val){el.innerHTML=[all,...list].map(x=>`<option value="${x}"${x===val?' selected':''}>${x===all?label:x}</option>`).join('');el.disabled=!list.length}
 const uniq=a=>[...new Set(a)];
 function draw(){
