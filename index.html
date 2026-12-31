@@ -25,6 +25,13 @@ dialog select{flex:1;min-width:0;appearance:none;-webkit-appearance:none;border:
 dialog select:disabled{color:var(--mute);opacity:.6}
 .acts{display:flex;gap:10px;margin-top:16px}.acts button{min-height:46px;border-radius:12px;font-weight:600;padding:0 18px}
 #r{border:1px solid var(--line);background:transparent;color:var(--ink)}#k{flex:1;border:0;background:var(--acc);color:var(--bg)}
+#cal{margin-top:12px;padding:8px 8px 10px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.mh{display:flex;align-items:center;justify-content:space-between;font-weight:700}.mh button{width:44px;height:36px;border:0;background:transparent;color:var(--acc);font-size:1.4rem}
+.g{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;row-gap:2px}.g i{font-style:normal;font-size:.7rem;color:var(--mute);padding:4px 0}
+.g button{position:relative;width:38px;height:38px;border:1px solid transparent;border-radius:50%;background:transparent;color:var(--ink);font-size:.9rem;padding:0;font-variant-numeric:tabular-nums}
+.g button.ev::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc)}
+.g button.hoy{border-color:var(--acc);font-weight:700}.g button[aria-pressed=true]{background:var(--acc);color:var(--bg);font-weight:700}.g button[aria-pressed=true]::after{background:var(--bg)}
+button:disabled{opacity:.3;cursor:default}
 h2{font-size:1rem;margin:22px 0 4px;color:var(--acc);border-bottom:2px solid var(--line);padding-bottom:4px}
 .e{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .e b{font-variant-numeric:tabular-nums}.tag{display:inline-block;margin:4px 4px 0 0;padding:1px 8px;border-radius:4px;font-size:.75rem;font-weight:700;color:#fff}.e small{display:block;color:var(--mute)}
@@ -32,6 +39,7 @@ h2{font-size:1rem;margin:22px 0 4px;color:var(--acc);border-bottom:2px solid var
 <header><h1>Agenda deportiva</h1><time id="u" datetime="2026-12-31T12:17">Actualizado 31/12 a las 12:17</time></header>
 <div id="f"><button id="o" type="button" aria-haspopup="dialog">Filtrar</button><div id="a"></div></div>
 <dialog id="d" aria-label="Filtros"><h3 tabindex="-1" autofocus>Filtros</h3><label>Deporte<select id="n"></select></label><label>Competición<select id="c"></select></label><label>Equipo<select id="q"></select></label><label>TV<select id="p"></select></label><div class="acts"><button id="r" type="button">Borrar</button><button id="k" type="button">Ver</button></div></dialog>
+<div id="cal"></div>
 <div id="l"></div>
 <p>F1: faltan las rondas 6 a 15, 17, 18 y 20. Tenis: Grand Slams y torneos ATP y WTA 500 y 1000 por fecha de inicio, sin horarios de partidos. NBA: solo una selección de partidos destacados. Béisbol: las fechas de la MLB 2027 dependen de que se resuelva el cierre patronal.</p>
 </main>
@@ -101,6 +109,17 @@ const comp=e=>{if(e.comp==='Tenis'){const x=e.n.match(/(ATP|WTA) \d+/);return x?
 function teams(e){if(e.n.startsWith('—'))return[];const x=e.n.replace(/^.*: /,'').replace(/ \(.*\)$/,'').split(/ – | en /);return x.length===2?x:[]}
 function fill(el,all,label,list,val){el.innerHTML=[all,...list].map(x=>`<option value="${x}"${x===val?' selected':''}>${x===all?label:x}</option>`).join('');el.disabled=!list.length}
 const uniq=a=>[...new Set(a)];
+const first=(E.find(e=>e.date>=today)||{date:today}).date.slice(0,7);
+let sel='',month=first;
+const short=d=>new Date(d+'T12:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
+function calendar(A){
+const [y,mo]=month.split('-').map(Number),first=(new Date(y,mo-1,1).getDay()+6)%7,len=new Date(y,mo,0).getDate();
+const last=E.reduce((a,e)=>(e.end||e.date)>a?(e.end||e.date):a,today).slice(0,7),days=new Set(A.map(e=>e.date));
+const title=new Date(y,mo-1,15).toLocaleDateString('es-ES',{month:'long',year:'numeric'});
+let h=`<div class="mh"><button type="button" data-m="-1" aria-label="Mes anterior"${month<=today.slice(0,7)?' disabled':''}>‹</button><span>${title[0].toUpperCase()+title.slice(1)}</span><button type="button" data-m="1" aria-label="Mes siguiente"${month>=last?' disabled':''}>›</button></div><div class="g">`+[...'LMXJVSD'].map(x=>`<i>${x}</i>`).join('')+'<span></span>'.repeat(first);
+for(let i=1;i<=len;i++){const d=`${month}-${String(i).padStart(2,'0')}`;
+h+=`<button type="button" data-d="${d}" aria-label="${short(d)}${days.has(d)?', con eventos':''}" aria-pressed="${d===sel}" class="${days.has(d)?'ev ':''}${d===today?'hoy':''}"${d<today?' disabled':''}>${i}</button>`}
+cal.innerHTML=h+'</div>'}
 function draw(){
 const next=E.filter(e=>(e.end||e.date)>=today);
 const S=next.filter(e=>f==='Todo'||sport(e)===f),K=S.filter(e=>k==='Todas'||comp(e)===k);
@@ -108,26 +127,35 @@ fill(n,'Todo','Todos',['Fútbol','F1','MotoGP','Tenis','NBA','Béisbol'],f);
 fill(c,'Todas','Todas',uniq(S.map(comp)).sort(),k);
 fill(q,'Todos',f==='Todo'||f==='Fútbol'||f==='NBA'||f==='Béisbol'?'Todos':'No disponible',uniq(K.flatMap(teams)).sort((a,b)=>a.localeCompare(b,'es')),m);
 fill(p,'Todas','Todas',TV.map(x=>x[0]),v);
-const R=K.filter(e=>(m==='Todos'||teams(e).includes(m))&&(v==='Todas'||has(e,v)));
+const A=K.filter(e=>(m==='Todos'||teams(e).includes(m))&&(v==='Todas'||has(e,v)));
+calendar(A);
+const R=sel?A.filter(e=>e.date===sel||(e.end&&e.date<=sel&&sel<=e.end)):A;
 const on=[[f,'Todo','n'],[k,'Todas','c'],[m,'Todos','q'],[v,'Todas','p']].filter(x=>x[0]!==x[1]&&!(x[2]==='n'&&k!=='Todas'));
-chips.innerHTML=on.map(x=>`<button type="button" data-k="${x[2]}" aria-label="Quitar filtro ${x[0]}">${x[0]}<span>✕</span></button>`).join('')||'Todos los eventos';
+chips.innerHTML=on.map(x=>`<button type="button" data-k="${x[2]}" aria-label="Quitar filtro ${x[0]}">${x[0]}<span>✕</span></button>`).join('');
+if(sel)chips.innerHTML+=`<button type="button" data-k="day" aria-label="Quitar el día">${short(sel)}<span>✕</span></button>`;
+if(!chips.innerHTML)chips.textContent='Todos los eventos';
 o.textContent=on.length?`Filtrar · ${on.length}`:'Filtrar';
 done.textContent=R.length===1?'Ver 1 evento':`Ver ${R.length} eventos`;
 let last='',h='';
 R.forEach(e=>{
-if(e.date!==last){last=e.date;const d=new Date(e.date+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});h+=`<h2>${d[0].toUpperCase()+d.slice(1)}</h2>`}
+const day=sel||e.date;
+if(day!==last){last=day;const d=new Date(day+'T12:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});h+=`<h2>${d[0].toUpperCase()+d.slice(1)}</h2>`}
 h+=`<div class="e"><b>${e.t}</b><div>${e.n}<small>${e.comp}, ${e.tv}</small>${TV.filter(x=>has(e,x[0])).map(x=>`<span class="tag" style="background:${x[1]}">${x[0]}</span>`).join('')}</div></div>`});
-l.innerHTML=h||'<p>No hay eventos con estos filtros.</p>'}
+l.innerHTML=h||(sel?'<p>No hay eventos este día con estos filtros.</p>':'<p>No hay eventos con estos filtros.</p>')}
 const $=id=>document.getElementById(id);
-const n=$('n'),c=$('c'),q=$('q'),p=$('p'),l=$('l'),o=$('o'),d=$('d'),chips=$('a'),done=$('k');
+const n=$('n'),c=$('c'),q=$('q'),p=$('p'),l=$('l'),o=$('o'),d=$('d'),chips=$('a'),done=$('k'),cal=$('cal');
+cal.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.m){const [y,mo]=month.split('-').map(Number),x=new Date(Date.UTC(y,mo-1+Number(b.dataset.m),15));month=x.toISOString().slice(0,7)}
+else sel=sel===b.dataset.d?'':b.dataset.d;
+draw()};
 function set(key,val){
 if(key==='n'){f=val;k='Todas';m='Todos'}else if(key==='c'){k=val;m='Todos'}else if(key==='q')m=val;else v=val;
 draw();scrollTo(0,0)}
 [n,c,q,p].forEach(el=>el.onchange=()=>set(el.id,el.value));
-chips.onclick=e=>{const b=e.target.closest('button');if(b)set(b.dataset.k,{n:'Todo',c:'Todas',q:'Todos',p:'Todas'}[b.dataset.k])};
+chips.onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k==='day'){sel='';draw()}else if(b)set(b.dataset.k,{n:'Todo',c:'Todas',q:'Todos',p:'Todas'}[b.dataset.k])};
 o.onclick=()=>d.showModal();
 done.onclick=()=>d.close();
 d.onclick=e=>{if(e.target===d&&e.offsetY<0)d.close()};
-$('r').onclick=()=>{f='Todo';k='Todas';m='Todos';v='Todas';draw();scrollTo(0,0)};
+$('r').onclick=()=>{f='Todo';k='Todas';m='Todos';v='Todas';sel='';month=first;draw();scrollTo(0,0)};
 draw();
 </script></body></html>
