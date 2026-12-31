@@ -29,11 +29,11 @@ h2{font-size:1rem;margin:22px 0 4px;color:var(--acc);border-bottom:2px solid var
 .e{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .e b{font-variant-numeric:tabular-nums}.tag{display:inline-block;margin:4px 4px 0 0;padding:1px 8px;border-radius:4px;font-size:.75rem;font-weight:700;color:#fff}.e small{display:block;color:var(--mute)}
 </style></head><body><main>
-<header><h1>Agenda deportiva</h1><time id="u" datetime="2026-12-31T12:15">Actualizado 31/12 a las 12:15</time></header>
+<header><h1>Agenda deportiva</h1><time id="u" datetime="2026-12-31T12:14">Actualizado 31/12 a las 12:14</time></header>
 <div id="f"><button id="o" type="button" aria-haspopup="dialog">Filtrar</button><div id="a"></div></div>
 <dialog id="d" aria-label="Filtros"><h3 tabindex="-1" autofocus>Filtros</h3><label>Deporte<select id="n"></select></label><label>Competición<select id="c"></select></label><label>Equipo<select id="q"></select></label><label>TV<select id="p"></select></label><div class="acts"><button id="r" type="button">Borrar</button><button id="k" type="button">Ver</button></div></dialog>
 <div id="l"></div>
-<p>F1: faltan las rondas 6 a 15, 17, 18 y 20. Canales: M es el dial en Movistar y O en Orange. Tenis: Grand Slams y torneos ATP y WTA 500 y 1000 por fecha de inicio, sin horarios de partidos. NBA: solo una selección de partidos destacados. Béisbol: las fechas de la MLB 2027 dependen de que se resuelva el cierre patronal.</p>
+<p>F1: faltan las rondas 6 a 15, 17, 18 y 20. Tenis: Grand Slams y torneos ATP y WTA 500 y 1000 por fecha de inicio, sin horarios de partidos. NBA: solo una selección de partidos destacados. Béisbol: las fechas de la MLB 2027 dependen de que se resuelva el cierre patronal.</p>
 </main>
 <script>
 const E=[];
@@ -49,13 +49,13 @@ add(P,'2027-01-01',D,'21:00 Leeds – Everton');
 add(P,'2027-01-02',MD,'13:30 Brighton – Manchester United');
 add(P,'2027-01-02',D,'16:00 Arsenal – Ipswich;16:00 Sunderland – Hull;16:00 Liverpool – Coventry;16:00 Nottingham Forest – Fulham;16:00 Brentford – Crystal Palace;18:30 Bournemouth – Aston Villa');
 add(P,'2027-01-03',D,'15:00 Chelsea – Newcastle;17:30 Manchester City – Tottenham');
-const DL='DAZN LaLiga (M55 · O113)',ML='Movistar LaLiga (M54 · O110)';
+const DL='DAZN LaLiga',ML='Movistar LaLiga';
 add(L,'2027-01-02',DL,'14:00 Rayo Vallecano – Atlético;16:15 Levante – Valencia;21:00 Espanyol – Barcelona');
 add(L,'2027-01-02',ML,'18:30 Real Sociedad – Osasuna');
 add(L,'2027-01-03',ML,'14:00 Villarreal – Sevilla;21:00 Celta – Deportivo');
-add(L,'2027-01-03','Movistar LaLiga (M54 · O110) y Movistar Plus+ (M7)','16:15 Real Madrid – Getafe');
+add(L,'2027-01-03','Movistar LaLiga y Movistar Plus+','16:15 Real Madrid – Getafe');
 add(L,'2027-01-03',DL,'18:30 Málaga – Elche');
-add(L,'2027-01-03','Movistar LaLiga (M54 · O110) y DAZN en abierto (app)','18:30 Racing – Athletic');
+add(L,'2027-01-03','Movistar LaLiga y DAZN en abierto (app)','18:30 Racing – Athletic');
 add(L,'2027-01-04',DL,'21:00 Betis – Alavés');
 const M='Movistar Plus+ (canal por confirmar)';
 add(C,'2027-01-05',M,'21:00 Rayo Majadahonda – Atlético');
