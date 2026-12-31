@@ -29,7 +29,7 @@ h2{font-size:1rem;margin:22px 0 4px;color:var(--acc);border-bottom:2px solid var
 .e{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .e b{font-variant-numeric:tabular-nums}.tag{display:inline-block;margin:4px 4px 0 0;padding:1px 8px;border-radius:4px;font-size:.75rem;font-weight:700;color:#fff}.e small{display:block;color:var(--mute)}
 </style></head><body><main>
-<header><h1>Agenda deportiva</h1><time id="u" datetime="2026-12-31T12:14">Actualizado 31/12 a las 12:14</time></header>
+<header><h1>Agenda deportiva</h1><time id="u" datetime="2026-12-31T12:17">Actualizado 31/12 a las 12:17</time></header>
 <div id="f"><button id="o" type="button" aria-haspopup="dialog">Filtrar</button><div id="a"></div></div>
 <dialog id="d" aria-label="Filtros"><h3 tabindex="-1" autofocus>Filtros</h3><label>Deporte<select id="n"></select></label><label>Competición<select id="c"></select></label><label>Equipo<select id="q"></select></label><label>TV<select id="p"></select></label><div class="acts"><button id="r" type="button">Borrar</button><button id="k" type="button">Ver</button></div></dialog>
 <div id="l"></div>
@@ -66,9 +66,12 @@ add(C,'2027-01-07',M,'19:00 Castellón – Betis;20:00 Tenerife – Sevilla;21:0
 '03-14 Baréin,03-21 Arabia Saudí,04-04 Australia,04-11 Japón,04-18 China,09-12 España (Madrid),09-26 Azerbaiyán,10-03 Turquía,10-24 Estados Unidos,10-31 México,11-07 São Paulo,11-20 Las Vegas,12-05 Catar,12-12 Abu Dabi'.split(',').forEach(s=>add('F1','2027-'+s.slice(0,5),D,'— GP de '+s.slice(6)));
 '03-07 Tailandia,03-14 Catar,04-04 Brasil,04-11 Argentina,04-25 Estados Unidos,05-09 España (Jerez),05-16 Francia,05-30 Italia,06-13 Cataluña,06-27 Países Bajos,07-11 Alemania,07-18 Chequia,08-15 Gran Bretaña,08-29 Austria,09-12 San Marino,09-19 Aragón,10-03 Portugal,10-17 Japón,10-24 Malasia,10-31 Indonesia,11-14 Australia,11-28 Valencia'.split(',').forEach(s=>add('MotoGP','2027-'+s.slice(0,5),D,'— GP de '+s.slice(6)));
 const M1='Movistar Plus+',HB='Eurosport (HBO Max)';
-[['01-01','01-10','United Cup','Canal por confirmar'],['01-17','01-31','Open de Australia',HB],['05-23','06-06','Roland Garros',HB],['06-28','07-11','Wimbledon',M1],['08-29','09-12','US Open','Movistar Plus+ (por confirmar)']].forEach(([a,b,name,tv])=>E.push({comp:'Tenis',date:'2027-'+a,end:'2027-'+b,t:'\u2014',n:`${name} (hasta el ${+b.slice(3)}/${+b.slice(0,2)})`,tv}));
+[['01-01','01-10','United Cup','Teledeporte / RTVE Play (RTVE), Tennis TV y Tennis Channel'],['01-17','01-31','Open de Australia',HB],['05-23','06-06','Roland Garros',HB],['06-28','07-11','Wimbledon',M1],['08-29','09-12','US Open','Movistar Plus+ (por confirmar)']].forEach(([a,b,name,tv])=>E.push({comp:'Tenis',date:'2027-'+a,end:'2027-'+b,t:'\u2014',n:`${name} (hasta el ${+b.slice(3)}/${+b.slice(0,2)})`,tv}));
 function tennis(cat,tv,list){list.split(',').forEach(s=>{const date='2027-'+s.slice(0,5),x=new Date(date+'T12:00Z');x.setUTCDate(x.getUTCDate()+(cat.includes('1000')?11:6));E.push({comp:'Tenis',date,end:x.toISOString().slice(0,10),t:'\u2014',n:`${s.slice(6)} (${cat}, empieza)`,tv})})}
-const W='Canal por confirmar';
+const W='WTA TV (TV en España por confirmar)';
+const UC='Teledeporte / RTVE Play (RTVE)';
+add('Tenis','2027-01-04',UC,'07:30 United Cup: España contra Argentina (no antes de esa hora)');
+add('Tenis','2027-01-06',UC,'00:30 United Cup: España contra Bélgica');
 tennis('ATP 1000',M1,'03-03 Indian Wells,03-17 Miami,04-04 Montecarlo,04-21 Madrid,05-05 Roma,08-01 Toronto,08-12 Cincinnati,10-06 Shanghái,11-01 París');
 tennis('ATP 500',M1,'02-08 Dallas,02-08 Róterdam,02-15 Doha,02-15 Río de Janeiro,02-22 Acapulco,02-22 Dubái,04-12 Barcelona,04-12 Múnich,05-16 Hamburgo,06-14 Halle,06-14 Queen\'s,07-26 Washington,09-29 Tokio,09-29 Pekín,10-25 Basilea,10-25 Viena');
 tennis('WTA 1000',W,'02-07 Doha,02-14 Dubái,03-03 Indian Wells,03-16 Miami,04-20 Madrid,05-04 Roma,08-01 Montreal,08-12 Cincinnati,09-29 Pekín,10-11 Wuhan');
