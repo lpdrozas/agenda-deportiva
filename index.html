@@ -36,18 +36,17 @@ h2{font-size:1rem;margin:22px 0 4px;color:var(--acc);border-bottom:2px solid var
 .e{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .e b{font-variant-numeric:tabular-nums}.tag{display:inline-block;margin:4px 4px 0 0;padding:1px 8px;border-radius:4px;font-size:.75rem;font-weight:700;color:#fff}.e small{display:block;color:var(--mute)}
 </style></head><body><main>
-<header><h1>Agenda deportiva</h1><time id="u" datetime="2027-01-01T07:26">Actualizado 01/01 a las 07:26</time></header>
+<header><h1>Agenda deportiva</h1><time id="u" datetime="2027-01-02T07:32">Actualizado 02/01 a las 07:32</time></header>
 <div id="f"><button id="o" type="button" aria-haspopup="dialog">Filtrar</button><div id="a"></div></div>
 <dialog id="d" aria-label="Filtros"><h3 tabindex="-1" autofocus>Filtros</h3><label>Deporte<select id="n"></select></label><label>Competición<select id="c"></select></label><label>Equipo<select id="q"></select></label><label>TV<select id="p"></select></label><div class="acts"><button id="r" type="button">Borrar</button><button id="k" type="button">Ver</button></div></dialog>
 <div id="cal"></div>
 <div id="l"></div>
-<p>F1: calendario de carreras; las horas se añadirán cuando se acerque cada gran premio. Copa del Rey: la fecha de los cuartos es la del calendario previsto. Tenis: Grand Slams y torneos ATP y WTA 500 y 1000 por fecha de inicio; solo hay horarios de partidos de la United Cup. NBA: solo una selección de partidos destacados. Béisbol: sin partidos en las próximas dos semanas; el cierre patronal sigue sin acuerdo y las fechas de la MLB 2027 pueden cambiar.</p>
+<p>F1: calendario de carreras; las horas se añadirán cuando se acerque cada gran premio. Copa del Rey: los cuartos figuran el 13/1, pero el día exacto está por confirmar. Tenis: Grand Slams y torneos ATP y WTA 500 y 1000 por fecha de inicio; solo hay horarios de partidos de la United Cup (los cruces finales dependen de que España se clasifique). NBA: solo una selección de partidos destacados. Béisbol: sin partidos en las próximas dos semanas; el cierre patronal sigue sin acuerdo y las fechas de la MLB 2027 pueden cambiar.</p>
 </main>
 <script>
 const E=[];
 function add(comp,date,tv,list){list.split(';').forEach(s=>{const i=s.indexOf(' ');E.push({comp,date,t:s.slice(0,i),n:s.slice(i+1),tv})})}
 const P='Premier League',L='La Liga',C='Copa del Rey',D='DAZN',MD='Movistar Plus+ y DAZN';
-add(P,'2027-01-01',D,'21:00 Leeds – Everton');
 add(P,'2027-01-02',MD,'13:30 Brighton – Manchester United');
 add(P,'2027-01-02',D,'16:00 Arsenal – Ipswich;16:00 Sunderland – Hull;16:00 Liverpool – Coventry;16:00 Nottingham Forest – Fulham;16:00 Brentford – Crystal Palace;18:30 Bournemouth – Aston Villa');
 add(P,'2027-01-03',D,'15:00 Chelsea – Newcastle;17:30 Manchester City – Tottenham');
@@ -55,6 +54,9 @@ add(P,'2027-01-05',D,'20:30 Arsenal – Brentford;20:30 Brighton – Bournemouth
 add(P,'2027-01-05',MD,'21:15 Sunderland – Liverpool');
 add(P,'2027-01-06',D,'20:30 Crystal Palace – Chelsea;20:30 Fulham – Tottenham;20:30 Ipswich – Coventry;21:15 Leeds – Manchester City');
 add(P,'2027-01-07',D,'21:00 Manchester United – Newcastle');
+add(P,'2027-01-16',D,'13:30 Coventry – Everton;16:00 Manchester City – Nottingham Forest;16:00 Chelsea – Sunderland;16:00 Liverpool – Crystal Palace;16:00 Hull – Arsenal;16:00 Newcastle – Fulham;18:30 Aston Villa – Manchester United');
+add(P,'2027-01-17',D,'15:00 Bournemouth – Ipswich;17:30 Tottenham – Leeds');
+add(P,'2027-01-18',D,'21:00 Brentford – Brighton');
 const DL='DAZN LaLiga',ML='Movistar LaLiga';
 add(L,'2027-01-02',DL,'14:00 Rayo Vallecano – Atlético;16:15 Levante – Valencia;21:00 Espanyol – Barcelona');
 add(L,'2027-01-02',ML,'18:30 Real Sociedad – Osasuna');
@@ -77,7 +79,7 @@ add(L,'2027-01-16',ML,'14:00 Villarreal – Alavés;18:30 Betis – Deportivo');
 add(L,'2027-01-16',DL,'16:15 Atlético – Real Sociedad;21:00 Málaga – Real Madrid');
 add(L,'2027-01-17',DL,'14:00 Getafe – Athletic');
 add(L,'2027-01-17',ML,'16:15 Barcelona – Elche;21:00 Celta – Valencia');
-add(L,'2027-01-17','Movistar LaLiga y DAZN','18:30 Rayo Vallecano – Sevilla');
+add(L,'2027-01-17','Movistar LaLiga y DAZN en abierto (app)','18:30 Rayo Vallecano – Sevilla');
 add(L,'2027-01-18',DL,'21:00 Racing – Osasuna');
 const M='Movistar Plus+';
 add(C,'2027-01-05',M,'21:00 Rayo Majadahonda – Atlético');
@@ -85,23 +87,25 @@ add(C,'2027-01-06',M,'16:30 Antequera – Real Sociedad;18:45 Athletic – Depor
 add(C,'2027-01-06','La 1 (RTVE) y TV3, en abierto','21:00 CE Europa – Real Madrid');
 add(C,'2027-01-07',M,'19:00 Castellón – Betis;20:00 Tenerife – Sevilla;21:00 Valencia – Alavés');
 add(C,'2027-01-07','Movistar LaLiga y Movistar Plus+','21:00 Sporting – Barcelona');
-add(C,'2027-01-13','Canal por confirmar','— Copa del Rey: cuartos de final (cruces y horas por confirmar; sorteo el 8/1)');
+add(C,'2027-01-13','Canal por confirmar','— Copa del Rey: cuartos de final, del 12 al 14/1 (cruces, días y horas por confirmar; sorteo el 8/1)');
 ['2027-01-19','2027-01-20','2027-01-27'].forEach(d=>add('Champions',d,'Movistar Plus+','— Fase liga (partidos y horas por añadir)'));
 '03-14 Baréin,03-21 Arabia Saudí,04-04 Australia,04-11 Japón,04-18 China,05-02 Miami,05-23 Canadá,06-06 Mónaco,06-20 Portugal,07-04 Gran Bretaña,07-11 Austria,07-25 Bélgica,08-01 Hungría,09-05 Italia,09-12 España (Madrid),09-26 Azerbaiyán,10-03 Turquía,10-10 Singapur,10-24 Estados Unidos,10-31 México,11-07 São Paulo,11-20 Las Vegas,12-05 Catar,12-12 Abu Dabi'.split(',').forEach(s=>add('F1','2027-'+s.slice(0,5),D,'— GP de '+s.slice(6)));
 '03-07 Tailandia,03-14 Catar,04-04 Brasil,04-11 Argentina,04-25 Estados Unidos,05-09 España (Jerez),05-16 Francia,05-30 Italia,06-13 Cataluña,06-27 Países Bajos,07-11 Alemania,07-18 Chequia,08-15 Gran Bretaña,08-29 Austria,09-12 San Marino,09-19 Aragón,10-03 Portugal,10-17 Japón,10-24 Malasia,10-31 Indonesia,11-14 Australia,11-28 Valencia'.split(',').forEach(s=>add('MotoGP','2027-'+s.slice(0,5),D,'— GP de '+s.slice(6)));
 const M1='Movistar Plus+',HB='Eurosport (HBO Max)';
-[['01-01','01-10','United Cup','Teledeporte / RTVE Play (RTVE), Tennis TV y Tennis Channel'],['01-17','01-31','Open de Australia',HB],['05-23','06-06','Roland Garros',HB],['06-28','07-11','Wimbledon',M1],['08-29','09-12','US Open','Movistar Plus+ (por confirmar)']].forEach(([a,b,name,tv])=>E.push({comp:'Tenis',date:'2027-'+a,end:'2027-'+b,t:'\u2014',n:`${name} (hasta el ${+b.slice(3)}/${+b.slice(0,2)})`,tv}));
+[['01-01','01-10','United Cup','RTVE Play (RTVE), Tennis TV y Tennis Channel'],['01-17','01-31','Open de Australia',HB],['05-23','06-06','Roland Garros',HB],['06-28','07-11','Wimbledon',M1],['08-29','09-12','US Open','Movistar Plus+ (por confirmar)']].forEach(([a,b,name,tv])=>E.push({comp:'Tenis',date:'2027-'+a,end:'2027-'+b,t:'\u2014',n:`${name} (hasta el ${+b.slice(3)}/${+b.slice(0,2)})`,tv}));
 function tennis(cat,tv,list){list.split(',').forEach(s=>{const date='2027-'+s.slice(0,5),x=new Date(date+'T12:00Z');x.setUTCDate(x.getUTCDate()+(cat.includes('1000')?11:6));E.push({comp:'Tenis',date,end:x.toISOString().slice(0,10),t:'\u2014',n:`${s.slice(6)} (${cat}, empieza)`,tv})})}
 const W='WTA TV (TV en España por confirmar)';
-const UC='Teledeporte / RTVE Play (RTVE)';
+const UC='RTVE Play (RTVE); Teledeporte por confirmar';
 add('Tenis','2027-01-04',UC,'07:30 United Cup: España contra Argentina (no antes de esa hora)');
 add('Tenis','2027-01-06',UC,'00:30 United Cup: España contra Bélgica');
 tennis('ATP 1000',M1,'03-03 Indian Wells,03-17 Miami,04-04 Montecarlo,04-21 Madrid,05-05 Roma,08-01 Toronto,08-12 Cincinnati,10-06 Shanghái,11-01 París');
 tennis('ATP 500',M1,'02-08 Dallas,02-08 Róterdam,02-15 Doha,02-15 Río de Janeiro,02-22 Acapulco,02-22 Dubái,04-12 Barcelona,04-12 Múnich,05-16 Hamburgo,06-14 Halle,06-14 Queen\'s,07-26 Washington,09-29 Tokio,09-29 Pekín,10-25 Basilea,10-25 Viena');
 tennis('WTA 1000',W,'02-07 Doha,02-14 Dubái,03-03 Indian Wells,03-16 Miami,04-20 Madrid,05-04 Roma,08-01 Montreal,08-12 Cincinnati,09-29 Pekín,10-11 Wuhan');
-tennis('WTA 500',W,'01-03 Brisbane,01-11 Adelaida,01-31 Abu Dabi,02-22 Mérida,03-29 Charleston,04-05 Linz,04-12 Stuttgart,05-16 Estrasburgo,06-07 Queen\'s,06-14 Berlín,06-20 Bad Homburg,07-26 Washington,08-22 Monterrey,09-12 Guadalajara,09-20 Singapur,10-18 Ningbo,10-25 Tokio');
+tennis('WTA 500',W,'01-11 Adelaida,01-31 Abu Dabi,02-22 Mérida,03-29 Charleston,04-05 Linz,04-12 Stuttgart,05-16 Estrasburgo,06-07 Queen\'s,06-14 Berlín,06-20 Bad Homburg,07-26 Washington,08-22 Monterrey,09-12 Guadalajara,09-20 Singapur,10-18 Ningbo,10-25 Tokio');
+E.push({comp:'Tenis',date:'2027-01-03',end:'2027-01-10',t:'\u2014',n:'Brisbane (WTA 500, hasta el 10/1)',tv:'WTA TV (sin TV en España confirmada)'});
 const PV='Prime Video',NC='Canal en España por confirmar';
 add('NBA','2027-01-02',D,'23:00 New York Knicks en Denver Nuggets');
+add('NBA','2027-01-03',D,'23:00 Detroit Pistons en Denver Nuggets');
 add('NBA','2027-01-05',D,'01:00 Chicago Bulls en Indiana Pacers');
 add('NBA','2027-01-06',D,'02:00 Minnesota Timberwolves en Houston Rockets');
 add('NBA','2027-01-06',NC,'04:00 Phoenix Suns en Denver Nuggets');
@@ -109,11 +113,11 @@ add('NBA','2027-01-07',D,'01:30 Oklahoma City Thunder en Philadelphia 76ers;04:0
 add('NBA','2027-01-08',PV,'01:30 Minnesota Timberwolves en Toronto Raptors;04:00 Boston Celtics en Los Angeles Lakers');
 add('NBA','2027-01-09',D,'01:00 Miami Heat en Philadelphia 76ers');
 add('NBA','2027-01-10',PV,'21:00 San Antonio Spurs en Atlanta Hawks');
-add('NBA','2027-01-12',D,'01:00 Denver Nuggets en New York Knicks');
+add('NBA','2027-01-12','DAZN (hora por confirmar: 01:00 o 01:30)','01:30 Denver Nuggets en New York Knicks');
 add('NBA','2027-01-12','DAZN (hora por confirmar: 04:00 o 04:30)','04:00 Los Angeles Lakers en LA Clippers');
 add('NBA','2027-01-14',D,'01:00 New York Knicks en Boston Celtics;03:30 Houston Rockets en Oklahoma City Thunder');
-add('NBA','2027-01-14',PV,'20:00 San Antonio Spurs – New Orleans Pelicans (París)');
-add('NBA','2027-01-17',PV,'16:30 San Antonio Spurs – New Orleans Pelicans (Mánchester)');
+add('NBA','2027-01-14',PV,'20:00 San Antonio Spurs en New Orleans Pelicans (París)');
+add('NBA','2027-01-17',PV,'16:30 San Antonio Spurs en New Orleans Pelicans (Mánchester)');
 add('NBA','2027-01-22',PV,'01:30 Philadelphia 76ers – Boston Celtics;04:00 Los Angeles Lakers – Golden State Warriors');
 const B='Béisbol',BTV='MLB.TV (TV en España por confirmar)';
 add(B,'2027-03-25','Netflix (emisión en España por confirmar)','01:10 MLB, partido inaugural: Boston Red Sox en Seattle Mariners');
